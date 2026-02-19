@@ -17,7 +17,7 @@ backend app
     balance     roundrobin
 
     {% for webip in groups.myweb %}
-    server  app{{ webip }}  {{ webip }}:80 check
+    server  app{{ loop.index }}  {{ webip }}:80 check
     {% endfor %}
 
    
