@@ -1,0 +1,18 @@
+---
+# tasks file for lbrole
+
+- name: "install HA proxy package"
+  package:
+    name: "haproxy"
+    state: present
+
+- name: "configure haproxy server"
+  template:
+    src: "haproxy.cfg.j2"
+    dest: "/etc/haproxy/haproxy.cfg"
+  notify: "haproxy restart"
+
+- name: "start service"
+  service:
+    name: "haproxy"
+    state: started

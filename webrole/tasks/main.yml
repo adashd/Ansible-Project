@@ -1,0 +1,19 @@
+---
+# tasks file for webrole
+
+- name: "install webserver package"
+  package:
+    name: "httpd"
+    state: present
+
+- name: "copy file"
+  copy:
+    content: "hi this is ashwin testing webserver {{ ansible_hostname }}"
+    dest: "/var/www/html/index.html"
+
+- name: "start service"
+  service:
+    name: "httpd"
+    state: started
+
+
